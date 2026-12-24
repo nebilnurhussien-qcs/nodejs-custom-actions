@@ -10,7 +10,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v6
       - name: using my custom action for install and cache deps
-        uses: ./github/actions/installing-caching-deps
+        uses: ./github/actions/installing-cache-deps
       - name: Lint code
         run: npm run lint
       
@@ -20,7 +20,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v6
       - name: using my custom action for install and cache deps
-        uses: ./github/actions/installing-caching-deps
+        uses: ./github/actions/installing-cache-deps
       - name: Test code
         id: run-tests
         run: npm run test
@@ -39,7 +39,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v6
       - name: using my custom action for install and cache deps
-        uses: ./github/actions/installing-caching-deps
+        uses: ./github/actions/installing-cache-deps
       - name: Build website
         run: npm run build
       - name: Upload artifacts
