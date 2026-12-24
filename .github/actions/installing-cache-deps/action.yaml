@@ -1,0 +1,17 @@
+name: installing and cachinh dependencies
+description: installing the dependencies (via npm) and if found cache them
+runs:
+  using: "composite"
+  steps:
+    - name: cache dependencies
+      id: cache
+      uses: actions/cache@v5
+      with:
+        path: node_modules
+        key: deps-node-modules-${{ hashFiles('**/package-lock.json')}}
+    - name: Install dependencies
+      if: steps.cache.outputs.cache-hit != 'true'
+      run: npm install
+      shell: bash
+
+
