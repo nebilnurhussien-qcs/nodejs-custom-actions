@@ -1,5 +1,5 @@
-name: Installing and caching dependencies
-description: Install npm dependencies, optionally using a cache
+name: installing and cachinh dependencies
+description: installing the dependencies (via npm) and if found cache them
 inputs:
   caching:
     description: 'Whether to cache dependencies or not'
@@ -8,18 +8,23 @@ inputs:
 outputs:
   used-cache:
     description: 'Whether the cache was used or not'
-    value: ${{ steps.cache.outputs.cache-hit}}
+    value: ${{ steps.install.outputs.cache }}
 runs:
   using: "composite"
   steps:
-    - name: Cache dependencies
+    - name: cache dependencies
       if: inputs.caching == 'true'
       id: cache
       uses: actions/cache@v5
       with:
         path: node_modules
-        key: deps-node-modules-${{ runner.os }}-${{ hashFiles('**/package-lock.json') }}
+        key: deps-node-modules-${{ hashFiles('**/package-lock.json')}}
     - name: Install dependencies
-      if: steps.cache.outputs.cache-hit != 'true'
-      run: npm ci
+      id: install
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching != true
+      run: | 
+        npm install
+        echo "cache='${{ inputs.caching }}'" >> $GITHUB_OUTPUT
       shell: bash
+      
+      
