@@ -55,6 +55,7 @@ jobs:
           path: ./dist
       - name: Output contents
         run: ls
+      - run: npm ci
       - name: Output info from JS Custom action
         uses: ./.github/actions/js-custom-action
         
