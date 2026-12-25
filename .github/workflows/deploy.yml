@@ -60,6 +60,12 @@ jobs:
       - run: npm ci
       - name: Output info from JS Custom action
         uses: ./.github/actions/js-custom-action
+      - name: Getting infor from docker custom action
+        uses: ./.github/actions/docker-custom-action
+        with:
+          name: 'NN'
+      
+      
         
 
 
