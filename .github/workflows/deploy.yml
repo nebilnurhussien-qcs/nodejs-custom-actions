@@ -59,8 +59,9 @@ jobs:
         uses: ./.github/actions/installing-cache-deps
       - run: npm ci
       - name: Output info from JS Custom action
+        continue-on-error: true
         uses: ./.github/actions/js-custom-action
-      - name: Getting infor from docker custom action
+      - name: Getting info from docker custom action
         uses: ./.github/actions/docker-custom-action
         with:
           name: 'NN'
