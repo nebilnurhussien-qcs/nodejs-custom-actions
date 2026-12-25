@@ -1,9 +1,7 @@
-const core = require('@actions/core');
-const exec = require('@actions/exec');
-const github = require('@actions/github');
+import * as core from '@actions/core';
 
-function execute(){
+function execute() {
   core.notice("I have successfully created JS Custom actions!");
 }
-execute();
 
+execute();
