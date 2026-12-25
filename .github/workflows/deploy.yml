@@ -15,7 +15,7 @@ jobs:
         with:
           caching: 'false'
       - name: Output Info
-        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}
+        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
       - name: Test code
         id: run-tests
         run: npm run test
