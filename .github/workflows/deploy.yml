@@ -55,6 +55,8 @@ jobs:
           path: ./dist
       - name: Output contents
         run: ls
+      - name: using my custom action for install and cache deps
+        uses: ./.github/actions/installing-cache-deps
       - run: npm ci
       - name: Output info from JS Custom action
         uses: ./.github/actions/js-custom-action
